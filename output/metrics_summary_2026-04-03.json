@@ -1,0 +1,81 @@
+{
+  "as_of": "2026-04-03",
+  "overall_signal": "BEAR",
+  "bull_count": 2,
+  "bear_count": 4,
+  "metrics": {
+    "ttf_m1_price": {
+      "label": "TTF M+1 Price",
+      "value": 50.04,
+      "unit": "EUR/MWh",
+      "sma20": 53.12,
+      "sma50": 43.05,
+      "signal": "BULL",
+      "z_score": 1.25,
+      "above_sma20": false,
+      "description": "TTF front-month. Primary gas cost signal. Spot > 20-day SMA = near-term tightness. Sustained moves above 50-day SMA support curve-buy thesis.",
+      "trading_relevance": "Direct input to CCGT generation cost (SRMC = TTF/0.58 + EUA\u00d70.37 + VOM). High TTF \u2192 gas floor under power curve; bear TTF \u2192 renewable-driven suppression."
+    },
+    "storage_fill": {
+      "label": "EU Gas Storage Fill",
+      "value": 42.1,
+      "unit": "%",
+      "vs_5yr_avg": 3.6,
+      "vs_year_ago": -9.9,
+      "signal": "BEAR",
+      "z_score": 1.06,
+      "description": "EU aggregate working gas storage fill % (GIE AGSI+). 5yr avg early April: ~38.5%. Year-ago: ~52.0%.",
+      "trading_relevance": "Low storage vs history = strong injection demand through summer \u2192 structural support for TTF May\u2013Sep. Deficit compounds winter risk premium on Cal-27 power."
+    },
+    "eua_price": {
+      "label": "EUA Front-Month",
+      "value": 90.1,
+      "unit": "EUR/tCO2",
+      "supply_cut": "-8.0% YoY (2026 cap tightening)",
+      "signal": "BULL",
+      "z_score": 2.22,
+      "description": "EU ETS carbon allowance front-month price (ICE, EUR/t). 2026 supply -8% YoY; MSR injections restart Sep-26; ETS2 delayed to 2028.",
+      "trading_relevance": "High EUA heavily penalises coal (0.83 tCO2/MWh_el) vs gas (0.37). BULL EUA \u2192 widens CSS\u2013CDS gap; shifts marginal setter toward gas \u2192 elevates power floor."
+    },
+    "clean_spark_spread": {
+      "label": "Clean Spark Spread (DE CCGT)",
+      "value": -33.6,
+      "unit": "EUR/MWh",
+      "formula": "DA Power \u2212 (TTF/0.58) \u2212 (EUA\u00d70.37) \u2212 2",
+      "signal": "BEAR",
+      "z_score": -1.45,
+      "description": "Profit margin for a 58%-efficient CCGT running at DA market price. Negative CSS = gas peakers uneconomic at spot \u2192 renewable or coal on margin.",
+      "trading_relevance": "Deeply negative CSS confirms gas is NOT the marginal setter in spring. Watch for CSS compression toward zero as winter demand returns \u2192 buy Cal-27 power ahead of this re-pricing."
+    },
+    "clean_dark_spread": {
+      "label": "Clean Dark Spread (DE Hard Coal)",
+      "value": -25.9,
+      "unit": "EUR/MWh",
+      "formula": "DA Power \u2212 (API2_coal_cost) \u2212 (EUA\u00d70.83) \u2212 2",
+      "signal": "BEAR",
+      "z_score": -1.87,
+      "description": "Profit margin for a 38%-efficient hard-coal plant. CDS < CSS = EUA has driven coal above gas in marginal-cost stack.",
+      "trading_relevance": "When CDS < CSS, carbon is effectively forcing fuel switching to gas \u2013 a structurally bullish power signal once gas supply is constrained. Monitor gap narrowing as signal of coal displacement."
+    },
+    "switching_eua": {
+      "label": "Gas\u2013Coal Switching EUA",
+      "value": 106.8,
+      "unit": "EUR/tCO2",
+      "current_eua": 90.1,
+      "eua_gap_to_switch": -16.7,
+      "signal": "BEAR",
+      "z_score": 0.0,
+      "description": "EUA level at which gas SRMC = coal SRMC (fuel-switching threshold). Formula: (TTF/CCGT_eff \u2212 Coal_fuel_cost) / (0.83 \u2212 0.37).",
+      "trading_relevance": "EUA currently -16.7 EUR/t vs switching level. EUA > switching price \u2192 gas becomes cheaper than coal on an all-in basis \u2192 coal locks off, gas becomes marginal setter, power floor rises."
+    },
+    "ttf_eua_corr": {
+      "label": "TTF\u2013EUA 20d Rolling Correlation",
+      "value": 0.046,
+      "unit": "\u03c1",
+      "signal": "NEUTRAL",
+      "z_score": 0.0,
+      "description": "20-day Pearson correlation between TTF M+1 and EUA. High positive correlation = gas & carbon moving together (supply shock regime). Negative = decoupled markets (policy/fund-driven carbon).",
+      "trading_relevance": "In high-correlation regimes, power curve is doubly-levered to gas-tightness (direct fuel cost + carbon uplift). Regime shift to negative correlation signals carbon is leading on policy, not energy demand \u2013 re-price curve spreads."
+    }
+  }
+}
